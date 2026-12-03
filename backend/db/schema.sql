@@ -7,7 +7,7 @@ CREATE TABLE transactions (
   transaction_date DATE NOT NULL,
   type             TEXT NOT NULL CHECK (type IN ('Income', 'Expense')),
   category         TEXT NOT NULL CHECK (category IN
-                     ('Groceries','Bills','Transport','Entertainment','Health','Shopping','Other')),
+                     ('Groceries','Bills','Transport','Entertainment','Health','Shopping','Other', 'Savings')),
   priority         SMALLINT NOT NULL CHECK (priority BETWEEN 1 AND 5),
   description      TEXT CHECK (char_length(description) <= 50),
   is_recurring     BOOLEAN NOT NULL DEFAULT false,

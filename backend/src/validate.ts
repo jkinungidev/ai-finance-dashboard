@@ -1,6 +1,6 @@
-const CATEGORIES = [
+export const CATEGORIES = [
   "Groceries", "Bills", "Transport", "Entertainment",
-  "Health", "Shopping", "Other",
+  "Health", "Shopping", "Other", "Savings",
 ];
 const TYPES = ["Income", "Expense"];
 

@@ -1,8 +1,10 @@
-export type TransactionCategory = "Groceries" | "Bills" | "Transport" | "Entertainment" | "Health" | "Shopping" | "Other" ;
+export type TransactionCategory = "Groceries" | "Bills" | "Transport" | "Entertainment" | "Health" | "Shopping" | "Other" | "Savings" ;
 
 export type TransactionType = "Income" | "Expense" ;
 
 export type Priority = 1 | 2 | 3 | 4 | 5 ;
+
+export type ToneLabel = "Positive" | "Warning" | "Note";
 
 export interface Transaction {
 
@@ -36,4 +38,12 @@ export interface TransactionError {
   category?: string;
   priority?: string;
   description?: string;
+}
+
+export interface InsightCard {
+  headingText: string;
+  insightMessage: string;
+  category?: TransactionCategory; // absent (?) means a whole-budget card, not tied to one category
+  amount?: number; 
+  toneLabel: ToneLabel;
 }
