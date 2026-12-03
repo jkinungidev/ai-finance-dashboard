@@ -193,6 +193,7 @@ function App() {
             <option value="Entertainment"> Entertainment</option>
             <option value="Health"> Health</option>
             <option value="Shopping"> Shopping</option>
+            <option value="Savings"> Savings</option>
             <option value="Other"> Other</option>
           </select>
           {errors.category && <p>{errors.category}</p>}
