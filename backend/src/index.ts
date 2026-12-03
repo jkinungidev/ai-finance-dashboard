@@ -2,6 +2,9 @@ import express from 'express'; // package exports 1 main function as default, th
 import cors from 'cors';
 import pool from './db.js';
 import { validateTransaction } from './validate.js';
+import { buildSummary, type SummaryInput } from './insightsData.js';
+import { MOCK_INSIGHTS } from './insightsMock.js';
+import { validateInsights } from './validateInsights.js';
 
 
 const app = express(); // <- Server object, the thing that you will attach your routes to and eventually tell to listen 
@@ -65,6 +68,49 @@ app.post("/api/transactions", async (req, res) => {
     res.status(500).json({ error: "Failed to save transaction" });
   }
 });
+
+app.post("/api/insights", async (_req, res) => {
+  try {
+
+    const result = await pool.query(`
+      SELECT
+      amount::float8 AS amount,
+      to_char(transaction_date, 'YYYY-MM-DD') AS date, 
+      type,
+      category,
+      priority, 
+      is_recurring AS "isRecurring"
+    FROM transactions`);
+
+    const rows = result.rows as SummaryInput[];
+
+    // 2. nothing to analyse: refuse before doing any work
+    if (rows.length === 0) {
+      res.status(400).json({ error: "Add some transactions first." });
+      return;
+    }
+
+    const summary = buildSummary(rows);
+    const mode = process.env.INSIGHTS_MODE ?? "mock";
+
+    if (mode === "mock"){
+      const problem = validateInsights(MOCK_INSIGHTS);
+      if (problem) {
+        console.error("Invalid insights:", problem);
+        res.status(502).json({ error: "Insights were invalid." });
+      return;
+      }
+      res.json({ insights: MOCK_INSIGHTS, summary});
+      return;
+    }
+
+    res.status(501).json({ error: "Live mode not set up yet." });
+
+  } catch (err) {
+     res.status(500).json({ error: "Failed to generate insights" });
+  }
+});
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 
