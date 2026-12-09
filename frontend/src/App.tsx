@@ -9,8 +9,8 @@ import type {
   Priority,
 } from "./types";
 import SpendingChart from "./SpendingChart";
-
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+import { API_URL } from "./config";
+import { InsightsPanel } from "./InsightsPanel";
 
 function validate(draft: TransactionDraft): TransactionError {
   const errors: TransactionError = {};
@@ -247,6 +247,7 @@ function App() {
         </form>
 
         <div className="right-panel">
+          <InsightsPanel />
           <SpendingChart transactions={transactions} />
           <section className="list-panel">
             <h2>Transactions</h2>
