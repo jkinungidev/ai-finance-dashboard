@@ -28,22 +28,34 @@ export function InsightsPanel() {
     }
   }
 
+  // Assures that each card shows what kind of insight it is, and more details such as which category and the dollar figure if it has one
   return (
     <section className="insights-panel">
       <button onClick={handleGenerate} disabled={loading}>
         {loading ? "Generating..." : "Generate insights"}
       </button>
       {error && <p>{error}</p>}
-      {
-        <div className="insight-cards">
-          {cards.map((card) => (
-            <article key={card.headingText} className="insight-card">
-              <h3>{card.headingText}</h3>
-              <p>{card.insightMessage}</p>
-            </article>
-          ))}
-        </div>
-      }
+
+      <div className="insight-cards">
+        {cards.map((card) => (
+          <article
+            key={card.headingText}
+            className={`insight-card insight-card--${card.toneLabel.toLowerCase()}`}
+          >
+            <div className="insight-meta">
+              <span className="insight-tone">{card.toneLabel}</span>
+              {card.category && (
+                <span className="insight-category">{card.category}</span>
+              )}
+            </div>
+            <h3>{card.headingText}</h3>
+            <p>{card.insightMessage}</p>
+            {card.amount !== undefined && (
+              <p className="insight-amount">${card.amount.toFixed(2)}</p>
+            )}
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

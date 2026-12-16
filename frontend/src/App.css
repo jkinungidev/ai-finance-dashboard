@@ -33,7 +33,7 @@ header h1 {
    ============================================================ */
 .layout {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -153,4 +153,53 @@ header h1 {
   .layout {
     grid-template-columns: 1fr;
   }
+}
+
+/* Defines the insight card tones */
+
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.insight-card {
+  --tone: #818cf8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--tone);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.insight-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.insight-tone {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.insight-amount {
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+
+.insight-card--positive{
+  --tone: #4ade80;
+}
+
+.insight-card--warning{
+  --tone: #fbbf24;
+}
+
+.insight-card--note{
+  --tone: #818cf8; 
 }

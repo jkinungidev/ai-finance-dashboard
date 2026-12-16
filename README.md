@@ -8,7 +8,7 @@
 
 ## Screenshot
 
-<!-- added after the cards are styled -->
+![AI Finance Dashboard showing the spending chart and four insight      cards](docs/screenshot.png)
 
 ## Features
 

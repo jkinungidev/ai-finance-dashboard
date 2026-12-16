@@ -17,7 +17,7 @@ export const MOCK_INSIGHTS: InsightCard[] = [
         headingText: "Entertainment is the biggest spending category",
         insightMessage: "You spent $100 on entertainment. Consider this a target for future",
         category: "Entertainment",
-        amount: 120,
+        amount: 100,
         toneLabel: "Note",
     },
 
