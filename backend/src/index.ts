@@ -8,13 +8,17 @@ import { validateInsights } from './validateInsights.js';
 
 
 const app = express(); // <- Server object, the thing that you will attach your routes to and eventually tell to listen 
-const PORT = 3000; 
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json()); //server understands the data the browser sends to it
 
 // this tells my backend that it can communicate with my frontend to avoid a CORS error
+
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
+
+
 app.use(cors({
-    origin: 'http://localhost:5173', 
+    origin: FRONTEND_ORIGIN, 
 }));
 
 //test route
