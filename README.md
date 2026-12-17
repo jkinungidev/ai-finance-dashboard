@@ -2,6 +2,12 @@
 
 ![CI](https://github.com/jkinungidev/ai-finance-dashboard/actions/workflows/ci.yml/badge.svg)
 
+Live demo: https://ai-finance-dashboard-beige.vercel.app
+
+The demo runs in mock mode, so the insight cards are sample content for now.
+
+- The public demo has no login, so anyone can add data to the shared database.
+
 A personal finance dashboard where you log your income and expenses, see where the money goes, and get short AI-written insights about your spending. It's for anyone who wonders where their pay went a couple of days after payday, or who wants to be more deliberate with their money.
 
 I built it to practice the stack employers are hiring for in software and security work. In my industry capstone, a six-person agile team project, I got little practice across the full stack, so I picked a project that makes me build every layer: the interface, the API, the database, the AI integration and the CI pipeline.
